@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>funHOUSE team</title>
+    <style>
+        /* общий сброс и фон */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #0d0d1a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 100, 200, 0.05), transparent 50%),
+                              radial-gradient(circle at 90% 80%, rgba(100, 100, 255, 0.05), transparent 50%);
+        }
+        /* главный контейнер с анимацией появления */
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: rgba(20, 20, 40, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 40px 35px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 40px rgba(100, 80, 255, 0.06);
+            animation: fadeUp 0.8s ease forwards;
+            text-align: center;
+        }
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(25px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* анимированный заголовок */
+        h1 {
+            font-size: clamp(2.6rem, 10vw, 4.2rem);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #a29bfe);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientFlow 4s ease infinite;
+            text-shadow: 0 0 30px rgba(255, 100, 150, 0.15);
+        }
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subhead {
+            color: rgba(255,255,255,0.4);
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        /* контейнер кнопок-ссылок (верхние) */
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin: 25px 0 30px;
+        }
+        .link-btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.06);
+            color: white;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.3px;
+        }
+        .link-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(100, 80, 255, 0.15);
+            border-color: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08);
+        }
+        .link-btn.tg { border-left: 3px solid #0088cc; }
+        .link-btn.tt { border-left: 3px solid #ff0050; }
+
+        /* секция "о команде" */
+        .about-section {
+            background: rgba(255,255,255,0.03);
+            border-radius: 32px;
+            padding: 28px 24px;
+            margin: 25px 0 20px;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: 0.25s;
+        }
+        .about-section:hover {
+            border-color: rgba(255,255,255,0.08);
+        }
+        .about-section h2 {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+        .about-section p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+            font-size: 1.05rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .about-section strong {
+            color: #feca57;
+        }
+
+        /* кнопка "о команде" (под заголовком) */
+        .toggle-about-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 10px;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+        .toggle-about-btn:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        /* адаптив */
+        @media (max-width: 500px) {
+            .container { padding: 28px 18px; }
+            .links { gap: 10px; }
+            .link-btn { padding: 10px 18px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- заголовок -->
+    <h1>funHOUSE team</h1>
+    <div class="subhead">✦ geometry dash · community ✦</div>
+
+    <!-- кнопка "о команде" (показывает блок с текстом) -->
+    <button class="toggle-about-btn" id="toggleAboutBtn">📋 о команде</button>
+
+    <!-- блок "о команде" (по умолчанию скрыт) -->
+    <div class="about-section" id="aboutSection" style="display: none;">
+        <h2>👥 кто мы</h2>
+        <p>
+            <strong>funHOUSE team</strong> — это свежая команда по <strong>Geometry Dash</strong>, которая создаёт уровни и ищет новых участников.<br>
+            Команде нужен <strong>именно ты</strong>!<br><br>
+            Если хочешь вступить — заходи на наш <strong>Discord-сервер</strong> или в группу <strong>TikTok</strong>.<br>
+            Ждём тебя! 🔥
+        </p>
+    </div>
+
+    <!-- кнопки-ссылки -->
+    <div class="links">
+        <a href="https://t.me/hostofficial221" target="_blank" class="link-btn tg">📢 telegram-канал</a>
+        <a href="https://tiktok.me/group/ZSXrjR7UJ/" target="_blank" class="link-btn tt">🎥 tiktok-группа</a>
+    </div>
+
+    <!-- подпись -->
+    <div style="margin-top: 25px; color: rgba(255,255,255,0.15); font-size: 0.7rem; letter-spacing: 2px;">
+        funHOUSE team · 2026
+    </div>
+</div>
+
+<script>
+    // скрипт для плавного показа/скрытия блока "о команде"
+    const toggleBtn = document.getElementById('toggleAboutBtn');
+    const aboutSection = document.getElementById('aboutSection');
+
+    toggleBtn.addEventListener('click', function() {
+        if (aboutSection.style.display === 'none') {
+            aboutSection.style.display = 'block';
+            aboutSection.style.animation = 'fadeUp 0.4s ease forwards';
+            toggleBtn.textContent = '✕ скрыть';
+        } else {
+            aboutSection.style.display = 'none';
+            toggleBtn.textContent = '📋 о команде';
+        }
+    });
+</script>
+
+</body>
+</html>
